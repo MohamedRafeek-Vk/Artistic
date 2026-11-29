@@ -28,6 +28,9 @@ import { TemplateType, PortfolioData } from '../types/portfolio';
 import { getAllPortfolios, deletePortfolio, getPublicPortfolioUrl } from '../utils/storage';
 import Logo, { LogoIcon } from './Logo';
 import { TemplateArtPreview } from './TemplateArtPreviews';
+import { CornerAccents } from './ui/corner-accents';
+
+export { CornerAccents };
 
 interface Props {
   onStartCreating: () => void;
@@ -39,17 +42,6 @@ interface Props {
 /* -------------------------------------------------------------------------- */
 /* Watermelon UI Architectural Elements & Crosshairs                          */
 /* -------------------------------------------------------------------------- */
-function CornerAccents() {
-  return (
-    <>
-      <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-white/40 pointer-events-none z-10" />
-      <div className="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-white/40 pointer-events-none z-10" />
-      <div className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-white/40 pointer-events-none z-10" />
-      <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-white/40 pointer-events-none z-10" />
-    </>
-  );
-}
-
 function Crosshair({ position }: { position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' }) {
   const isTop = position.startsWith('top');
   const isLeft = position.endsWith('left');

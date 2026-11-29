@@ -6,6 +6,7 @@ import { extractDocumentFromFile, parseResumeText } from '../utils/resumeParser'
 import { PortfolioData } from '../types/portfolio';
 import { SAMPLE_RESUMES } from '../data/sampleResumes';
 import { FileUpload, FileItem } from './ui/file-upload-2';
+import { CornerAccents } from './ui/corner-accents';
 
 interface Props {
   onParsed: (data: Partial<PortfolioData>, filename: string) => void;
@@ -173,10 +174,7 @@ export const ResumeUploader: React.FC<Props> = ({ onParsed, onCancel }) => {
 
       {/* One-click Demo Sample Resumes */}
       <div className="relative p-5 sm:p-6 rounded-xl bg-[#141414] border border-[#292929] space-y-4 shadow-xl">
-        <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-white/40 pointer-events-none" />
-        <div className="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-white/40 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-white/40 pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-white/40 pointer-events-none" />
+        <CornerAccents />
 
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#A1A1AA]">
           <span>// INSTANT DEMO PROFILES</span>

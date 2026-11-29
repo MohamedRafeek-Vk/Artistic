@@ -17,6 +17,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { CornerAccents } from "./corner-accents";
 
 export type FileStatus = "idle" | "uploading" | "success" | "error";
 
@@ -146,10 +147,7 @@ export function FileUpload({
         onClick={() => fileInputRef.current?.click()}
       >
         {/* Architectural Corner Accents to match Instant Demo Profiles */}
-        <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-white/40 pointer-events-none" />
-        <div className="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-white/40 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-white/40 pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-white/40 pointer-events-none" />
+        <CornerAccents />
 
         {(title || subtitle) && (
           <CardHeader className="relative z-10 px-2 py-2 text-center sm:text-left">

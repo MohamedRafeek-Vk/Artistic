@@ -199,6 +199,34 @@ assert(stackContent.includes('isBehind') && stackContent.includes('border-[#3f3f
 assert(stackContent.includes('mt-[4.5rem] sm:mt-[4.75rem]'), 'TemplateCardStack maintains 24-32px clear gap between lowest resting card and navigation controls');
 
 // ---------------------------------------------------------------------------
+// 8. Decorative Corner Marks Alignment Verification
+// ---------------------------------------------------------------------------
+console.log('\n8. Checking Decorative Corner Marks Alignment:');
+
+const cornerPath = path.join(process.cwd(), 'src', 'components', 'ui', 'corner-accents.tsx');
+assert(fs.existsSync(cornerPath), 'src/components/ui/corner-accents.tsx exists');
+
+const cornerContent = fs.readFileSync(cornerPath, 'utf-8');
+assert(cornerContent.includes('CornerAccents'), 'Exports CornerAccents component');
+assert(cornerContent.includes('!mt-0 !mb-0 !m-0'), 'CornerAccents uses !mt-0 !mb-0 !m-0 to eliminate parent space-y-* displacement on top-right mark');
+assert(cornerContent.includes('top-0 left-0') && cornerContent.includes('top-0 right-0'), 'Corner marks positioned at top-0 left-0 and top-0 right-0');
+assert(cornerContent.includes('bottom-0 left-0') && cornerContent.includes('bottom-0 right-0'), 'Corner marks positioned at bottom-0 left-0 and bottom-0 right-0');
+assert(cornerContent.includes('w-2.5 h-2.5'), 'Corner marks have consistent 2.5 (10px) dimensions');
+assert(cornerContent.includes('border-white/40'), 'Corner marks have consistent border-white/40 subtle tone');
+
+const uploaderFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'ResumeUploader.tsx'), 'utf-8');
+assert(uploaderFresh.includes('<CornerAccents />'), 'Instant Demo Profiles section in ResumeUploader uses CornerAccents');
+
+const publishFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'PublishModal.tsx'), 'utf-8');
+assert(publishFresh.includes('<CornerAccents />'), 'PublishModal and Existing Portfolio container uses CornerAccents');
+
+const landingFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'LandingPage.tsx'), 'utf-8');
+assert(landingFresh.includes('CornerAccents'), 'LandingPage and My Portfolios modal uses CornerAccents');
+
+const fileUploadFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'ui', 'file-upload-2.tsx'), 'utf-8');
+assert(fileUploadFresh.includes('<CornerAccents />'), 'FileUpload component uses CornerAccents');
+
+// ---------------------------------------------------------------------------
 // Summary
 // ---------------------------------------------------------------------------
 console.log('\n====================================================');

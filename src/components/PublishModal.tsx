@@ -4,6 +4,7 @@ import { sanitizeSlug, savePortfolio, getPortfolioBySlug, getPublicPortfolioUrl 
 import { Globe, Copy, Check, ExternalLink, AlertTriangle, ArrowRight, Loader2 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { LogoIcon } from './Logo';
+import { CornerAccents } from './ui/corner-accents';
 
 interface Props {
   portfolioData: PortfolioData;
@@ -89,10 +90,7 @@ export const PublishModal: React.FC<Props> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A0A0A]/85 backdrop-blur-md animate-fade-in font-sans">
       <div className="relative bg-[#141414] border border-[#292929] rounded-xl max-w-md w-full p-6 sm:p-7 space-y-6 shadow-2xl overflow-hidden text-[#FAFAFA]">
         {/* Corner Accents */}
-        <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-white/40 pointer-events-none" />
-        <div className="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-white/40 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-white/40 pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-white/40 pointer-events-none" />
+        <CornerAccents />
 
         <button
           onClick={onClose}
