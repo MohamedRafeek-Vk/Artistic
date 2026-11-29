@@ -1,0 +1,19 @@
+{
+  "slug": "rafeek",
+  "name": "Mohamed Rafeek (Custom Minimal)",
+  "profession": "Engineering Lead",
+  "summary": "Published with Minimal template.",
+  "email": "rafeek@example.com",
+  "skills": [
+    "Leadership"
+  ],
+  "experience": [],
+  "education": [],
+  "projects": [],
+  "certifications": [],
+  "socialLinks": {},
+  "selectedTemplate": "minimal",
+  "publishedAt": "2024-01-01T00:00:00.000Z",
+  "id": "sample-rafeek",
+  "updatedAt": "2026-11-29T19:36:34.644Z"
+}

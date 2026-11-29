@@ -4,6 +4,7 @@ import React from 'react';
 import { TemplateType, PortfolioData } from '../types/portfolio';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import TemplateCardStack, { PortfolioTemplateCard } from './TemplateCardStack';
+import { REGISTERED_TEMPLATES } from '../templates/registry';
 
 interface Props {
   selectedTemplate: TemplateType;
@@ -13,115 +14,17 @@ interface Props {
   onBackToEdit: () => void;
 }
 
-export const TEMPLATE_CARDS_DATA: PortfolioTemplateCard[] = [
-  {
-    id: 'minimal',
-    title: 'Minimal',
-    badge: 'Clean & Editorial',
-    description:
-      'A clean, uncluttered layout emphasizing elegant typography, thoughtful whitespace, and distraction-free presentation.',
-    designStyle: 'Swiss Editorial Typography',
-    supportedSections: [
-      'Hero Bio',
-      'Editorial Summary',
-      'Skills Matrix',
-      'Experience Timeline',
-      'Featured Projects',
-      'Education',
-      'Direct Contact'
-    ],
-    responsiveInfo:
-      'Fluid reading hierarchy and crisp whitespace across desktop, tablet, and mobile.',
-    idealFor:
-      'Software developers, writers, product managers, and consultants who appreciate simplicity.',
-    accent: '#71717a'
-  },
-  {
-    id: 'modern',
-    title: 'Modern',
-    badge: 'Contemporary SaaS',
-    description:
-      'Dynamic dark SaaS layout featuring ambient glow gradients, glassmorphism cards, glowing status pills, and sleek badge accents.',
-    designStyle: 'Dark Neumorphism & Ambient Glow',
-    supportedSections: [
-      'Interactive Hero',
-      'Status Availability Pill',
-      'Tech Stack Bento',
-      'Career Timeline',
-      'Project Grid',
-      'Certifications',
-      'Contact'
-    ],
-    responsiveInfo:
-      'Adaptive multi-column SaaS grid with glowing cards and mobile-first navigation.',
-    idealFor:
-      'Full-stack engineers, AI developers, startup builders, and tech professionals.',
-    accent: '#6366f1'
-  },
-  {
-    id: 'developer',
-    title: 'Developer',
-    badge: 'Terminal & GitHub',
-    description:
-      'Technical terminal aesthetic with interactive CLI banners, commit-history career timelines, and repository-style project cards.',
-    designStyle: 'CLI Console & Git Commit Tree',
-    supportedSections: [
-      'Terminal Header',
-      'Interactive CLI Prompts',
-      'Commit History Timeline',
-      'GitHub Repositories Grid',
-      'System Stats',
-      'SSH/Terminal Contact'
-    ],
-    responsiveInfo:
-      'Monospace responsive layout with touch-friendly mobile terminal command bar.',
-    idealFor:
-      'Backend devs, open-source contributors, DevOps engineers, and system architects.',
-    accent: '#238636'
-  },
-  {
-    id: 'creative',
-    title: 'Creative',
-    badge: 'Visual & Bold',
-    description:
-      'Expressive layout with warm artistic lighting, bold editorial serif accents, large showcase cards, and playful typography.',
-    designStyle: 'Bold Editorial & Warm Lighting',
-    supportedSections: [
-      'Atelier Hero',
-      'Serif Typography Showcase',
-      'Visual Gallery Cards',
-      'Curated Exhibitions',
-      'Design Philosophy',
-      'Direct Inquiry'
-    ],
-    responsiveInfo:
-      'Magazine-style multi-column layout smoothly collapsing to fluid single-column on mobile.',
-    idealFor:
-      'UI/UX designers, product designers, creative technologists, and art directors.',
-    accent: '#f59e0b'
-  },
-  {
-    id: 'professional',
-    title: 'Professional',
-    badge: 'Executive & Corporate',
-    description:
-      'Structured corporate style portfolio highlighting verified leadership credentials, quantitative impact, and career milestones.',
-    designStyle: 'Executive Corporate & KPI Metrics',
-    supportedSections: [
-      'Executive Profile',
-      'Verified Credentials Badge',
-      'Quantified Impact KPIs',
-      'Executive Career Milestones',
-      'Board Advisory',
-      'Executive Contact'
-    ],
-    responsiveInfo:
-      'High-density executive summary with responsive metrics cards and clean corporate borders.',
-    idealFor:
-      'Senior executives, engineering leaders, consultants, and traditional industry job seekers.',
-    accent: '#1d4ed8'
-  }
-];
+export const TEMPLATE_CARDS_DATA: PortfolioTemplateCard[] = REGISTERED_TEMPLATES.map(t => ({
+  id: t.id,
+  title: t.name,
+  badge: t.badge,
+  description: t.description,
+  designStyle: t.designStyle,
+  supportedSections: t.supportedSections,
+  responsiveInfo: t.responsiveInfo,
+  idealFor: t.idealFor,
+  accent: t.accent
+}));
 
 export const TemplateGallery: React.FC<Props> = ({
   selectedTemplate,

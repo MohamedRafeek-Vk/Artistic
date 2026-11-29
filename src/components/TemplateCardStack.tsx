@@ -372,6 +372,27 @@ export default function TemplateCardStack({
     [templates, onSelectTemplate, kick]
   );
 
+  // Synchronize deck order when selectedTemplateId changes from external controls
+  useEffect(() => {
+    const selectedIdx = templates.findIndex((t) => t.id === selectedTemplateId);
+    if (selectedIdx >= 0 && orderRef.current[0] !== selectedIdx) {
+      const next = [
+        selectedIdx,
+        ...Array.from({ length: count }, (_, i) => i).filter((i) => i !== selectedIdx),
+      ];
+      orderRef.current = next;
+      setOrder(next);
+      next.forEach((idx, depth) => {
+        const body = bodies.current[idx];
+        if (body) {
+          const pose = slotPose(depth);
+          Object.assign(body, pose, { vx: 0, vy: 0, vr: 0, vs: 0, phase: "rest", z: null });
+        }
+      });
+      kick();
+    }
+  }, [selectedTemplateId, templates, count, kick]);
+
   const throwTop = useCallback(
     (vx: number, vy: number, fx: number, fy: number) => {
       const current = orderRef.current;

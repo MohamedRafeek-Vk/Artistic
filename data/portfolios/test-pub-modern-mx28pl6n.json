@@ -1,0 +1,60 @@
+{
+  "slug": "test-pub-modern-mx28pl6n",
+  "name": "Test User MODERN",
+  "profession": "Expert in modern",
+  "summary": "Showcasing the modern portfolio template layout.",
+  "email": "modern@example.com",
+  "skills": [
+    "TypeScript",
+    "Next.js",
+    "React"
+  ],
+  "technicalSkills": [
+    "TypeScript",
+    "Next.js"
+  ],
+  "softSkills": [
+    "Design Systems"
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "role": "MODERN Lead",
+      "company": "Acme Corp",
+      "startDate": "2023",
+      "endDate": "Present",
+      "current": true,
+      "description": "Worked with the modern layout."
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "degree": "B.S. in Software Design",
+      "institution": "Tech University",
+      "endYear": "2022"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "MODERN Showcase",
+      "description": "Demonstrating modern template rendering.",
+      "technologies": [
+        "React",
+        "TailwindCSS"
+      ],
+      "featured": true
+    }
+  ],
+  "certifications": [],
+  "achievements": [],
+  "socialLinks": {
+    "github": "https://github.com/test",
+    "linkedin": "https://linkedin.com/in/test"
+  },
+  "selectedTemplate": "modern",
+  "publishedAt": "2026-11-29T19:36:30.335Z",
+  "id": "artistic-test-pub-modern-mx28pl6n-mx28pldq",
+  "updatedAt": "2026-11-29T19:36:30.335Z"
+}

@@ -1,5 +1,6 @@
-import { PortfolioData } from '../types/portfolio';
+import { PortfolioData, TemplateType } from '../types/portfolio';
 import { SAMPLE_RESUMES } from '../data/sampleResumes';
+import { normalizeTemplateId } from '../templates/registry';
 
 const PRIMARY_STORAGE_KEY = 'artistic_portfolios';
 const LEGACY_STORAGE_KEY = 'folix_portfolios';
@@ -9,7 +10,14 @@ export function getAllPortfolios(): Record<string, PortfolioData> {
   if (typeof window === 'undefined') return {};
   try {
     const raw = localStorage.getItem(PRIMARY_STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY) || localStorage.getItem(OLD_LEGACY_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
+    const parsed = raw ? JSON.parse(raw) : {};
+    // Ensure all items have valid normalized templates
+    for (const [k, v] of Object.entries(parsed)) {
+      if (v && typeof v === 'object' && (v as any).selectedTemplate) {
+        (v as any).selectedTemplate = normalizeTemplateId((v as any).selectedTemplate) || 'modern';
+      }
+    }
+    return parsed;
   } catch (err) {
     console.error('Failed to read portfolios from localStorage:', err);
     return {};
@@ -30,12 +38,10 @@ export function getPublicPortfolioUrl(slug: string): string {
   const clean = sanitizeSlug(slug);
 
   if (typeof window !== 'undefined') {
-    // If deployed and not on localhost, use actual browser origin
     if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       return `${window.location.origin}/p/${clean}`;
     }
 
-    // Check if an explicit production environment variable is defined
     if (process.env.NEXT_PUBLIC_SITE_URL) {
       return `${process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')}/p/${clean}`;
     }
@@ -50,11 +56,23 @@ export function getPublicPortfolioUrl(slug: string): string {
   return `${base.replace(/\/$/, '')}/p/${clean}`;
 }
 
+/**
+ * Retrieves a portfolio from client local storage.
+ * Storage checks are strictly prioritized over hardcoded sample defaults!
+ */
 export function getPortfolioBySlug(slug: string): PortfolioData | null {
   if (!slug) return null;
   const cleanSlug = sanitizeSlug(slug);
 
-  // 1. Built-in sample routes
+  // 1. Check localStorage first
+  const all = getAllPortfolios();
+  if (all[cleanSlug]) {
+    const item = all[cleanSlug];
+    item.selectedTemplate = normalizeTemplateId(item.selectedTemplate) || 'modern';
+    return item;
+  }
+
+  // 2. Only if not found in saved records, check sample defaults
   if (cleanSlug === 'rafeek') {
     const s = SAMPLE_RESUMES.softwareEngineer;
     return {
@@ -103,13 +121,13 @@ export function getPortfolioBySlug(slug: string): PortfolioData | null {
     };
   }
 
-  // 2. Check localStorage cache
-  const all = getAllPortfolios();
-  if (all[cleanSlug]) return all[cleanSlug];
-
   return null;
 }
 
+/**
+ * Fetches a published portfolio from server API first with cache bypassing,
+ * and falls back to local storage if offline.
+ */
 export async function fetchPublishedPortfolio(slug: string, idParam?: string): Promise<PortfolioData | null> {
   if (!slug) return null;
   const cleanSlug = sanitizeSlug(slug);
@@ -118,12 +136,19 @@ export async function fetchPublishedPortfolio(slug: string, idParam?: string): P
   try {
     const query = idParam ? `?id=${encodeURIComponent(idParam)}` : '';
     const res = await fetch(`/api/portfolios/${encodeURIComponent(cleanSlug)}${query}`, {
-      cache: 'no-store'
+      cache: 'no-store',
+      headers: {
+        'Pragma': 'no-cache',
+        'Cache-Control': 'no-cache'
+      }
     });
 
     if (res.ok) {
       const data = (await res.json()) as PortfolioData;
       if (data && data.slug) {
+        // Normalize template ID
+        data.selectedTemplate = normalizeTemplateId(data.selectedTemplate) || 'modern';
+
         // Cache in localStorage for offline resiliency
         if (typeof window !== 'undefined') {
           try {
@@ -145,14 +170,20 @@ export async function fetchPublishedPortfolio(slug: string, idParam?: string): P
   return getPortfolioBySlug(cleanSlug);
 }
 
+/**
+ * Saves a portfolio both locally and to the persistent server storage.
+ */
 export async function savePortfolio(data: PortfolioData): Promise<{ success: boolean; overwritten: boolean }> {
   const cleanSlug = sanitizeSlug(data.slug);
   const all = getAllPortfolios();
   const alreadyExists = !!all[cleanSlug];
 
+  const validatedTemplate = normalizeTemplateId(data.selectedTemplate) || 'modern';
+
   const toStore: PortfolioData = {
     ...data,
     slug: cleanSlug,
+    selectedTemplate: validatedTemplate,
     publishedAt: alreadyExists ? (all[cleanSlug].publishedAt || new Date().toISOString()) : new Date().toISOString(),
     updatedAt: new Date().toISOString()
   };
@@ -168,7 +199,6 @@ export async function savePortfolio(data: PortfolioData): Promise<{ success: boo
   }
 
   // 2. Save to persistent server & cloud storage via API
-  let serverSuccess = false;
   try {
     const res = await fetch('/api/portfolios', {
       method: 'POST',
@@ -177,7 +207,6 @@ export async function savePortfolio(data: PortfolioData): Promise<{ success: boo
     });
 
     if (res.ok) {
-      serverSuccess = true;
       const json = await res.json();
       if (json && json.id) {
         toStore.id = json.id;

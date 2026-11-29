@@ -1,0 +1,60 @@
+{
+  "slug": "test-pub-professional-mx28pmof",
+  "name": "Test User PROFESSIONAL",
+  "profession": "Expert in professional",
+  "summary": "Showcasing the professional portfolio template layout.",
+  "email": "professional@example.com",
+  "skills": [
+    "TypeScript",
+    "Next.js",
+    "React"
+  ],
+  "technicalSkills": [
+    "TypeScript",
+    "Next.js"
+  ],
+  "softSkills": [
+    "Design Systems"
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "role": "PROFESSIONAL Lead",
+      "company": "Acme Corp",
+      "startDate": "2023",
+      "endDate": "Present",
+      "current": true,
+      "description": "Worked with the professional layout."
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "degree": "B.S. in Software Design",
+      "institution": "Tech University",
+      "endYear": "2022"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "PROFESSIONAL Showcase",
+      "description": "Demonstrating professional template rendering.",
+      "technologies": [
+        "React",
+        "TailwindCSS"
+      ],
+      "featured": true
+    }
+  ],
+  "certifications": [],
+  "achievements": [],
+  "socialLinks": {
+    "github": "https://github.com/test",
+    "linkedin": "https://linkedin.com/in/test"
+  },
+  "selectedTemplate": "professional",
+  "publishedAt": "2026-11-29T19:36:32.271Z",
+  "id": "artistic-test-pub-professional-mx28pmof-mx28pmus",
+  "updatedAt": "2026-11-29T19:36:32.271Z"
+}

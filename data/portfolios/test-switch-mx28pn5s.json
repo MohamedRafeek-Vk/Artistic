@@ -1,0 +1,19 @@
+{
+  "slug": "test-switch-mx28pn5s",
+  "name": "Dynamic Switcher",
+  "profession": "Architect",
+  "summary": "Testing dynamic template updates.",
+  "email": "switch@example.com",
+  "skills": [
+    "Architecture"
+  ],
+  "experience": [],
+  "education": [],
+  "projects": [],
+  "certifications": [],
+  "socialLinks": {},
+  "selectedTemplate": "creative",
+  "publishedAt": "2026-11-29T19:36:32.896Z",
+  "updatedAt": "2026-11-29T19:36:34.201Z",
+  "id": "ff808181a2289a8e01a228cf09a0038e"
+}
