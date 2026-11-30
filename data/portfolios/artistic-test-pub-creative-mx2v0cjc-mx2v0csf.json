@@ -1,0 +1,60 @@
+{
+  "slug": "test-pub-creative-mx2v0cjc",
+  "name": "Test User CREATIVE",
+  "profession": "Expert in creative",
+  "summary": "Showcasing the creative portfolio template layout.",
+  "email": "creative@example.com",
+  "skills": [
+    "TypeScript",
+    "Next.js",
+    "React"
+  ],
+  "technicalSkills": [
+    "TypeScript",
+    "Next.js"
+  ],
+  "softSkills": [
+    "Design Systems"
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "role": "CREATIVE Lead",
+      "company": "Acme Corp",
+      "startDate": "2023",
+      "endDate": "Present",
+      "current": true,
+      "description": "Worked with the creative layout."
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "degree": "B.S. in Software Design",
+      "institution": "Tech University",
+      "endYear": "2022"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "CREATIVE Showcase",
+      "description": "Demonstrating creative template rendering.",
+      "technologies": [
+        "React",
+        "TailwindCSS"
+      ],
+      "featured": true
+    }
+  ],
+  "certifications": [],
+  "achievements": [],
+  "socialLinks": {
+    "github": "https://github.com/test",
+    "linkedin": "https://linkedin.com/in/test"
+  },
+  "selectedTemplate": "creative",
+  "publishedAt": "2026-11-30T06:00:43.896Z",
+  "id": "artistic-test-pub-creative-mx2v0cjc-mx2v0csf",
+  "updatedAt": "2026-11-30T06:00:43.896Z"
+}

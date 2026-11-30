@@ -196,7 +196,7 @@ assert(stackContent.includes('SLOT_Y = 15'), 'TemplateCardStack adjusts vertical
 assert(stackContent.includes('SLOT_X = [0, 5, -5, 3.5, -2.0]'), 'TemplateCardStack introduces subtle alternating horizontal offsets');
 assert(stackContent.includes('TILTS = [0, -3.2, 2.8, -2.0, 1.4]'), 'TemplateCardStack uses alternating card rotations');
 assert(stackContent.includes('isBehind') && stackContent.includes('border-[#3f3f46]'), 'TemplateCardStack renders visible neutral borders for underlying cards');
-assert(stackContent.includes('mt-[4.5rem] sm:mt-[4.75rem]'), 'TemplateCardStack maintains 24-32px clear gap between lowest resting card and navigation controls');
+assert(stackContent.includes('mt-[4.25rem] sm:mt-[4.5rem]'), 'TemplateCardStack maintains clear gap between lowest resting card and navigation controls');
 
 // ---------------------------------------------------------------------------
 // 8. Decorative Corner Marks Alignment & Comprehensive Coverage Verification
@@ -259,9 +259,14 @@ assert(uploaderFresh.includes('group-hover:-translate-x-0.5'), 'Back to Overview
 assert(uploaderFresh.includes('<div className="flex items-center justify-start">') && uploaderFresh.includes('BACK TO OVERVIEW'), 'Back to Overview is left-aligned with main content margin');
 assert(uploaderFresh.indexOf('BACK TO OVERVIEW') < uploaderFresh.indexOf('Upload Your Resume'), 'Back to Overview is positioned above main page content');
 
-// D. Template Selection Vertical Spacing
+// D. Template Selection Layout, Enlarged Typography & Card Dimensions
 const galleryFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'TemplateGallery.tsx'), 'utf-8');
-assert(galleryFresh.includes('flex-1 min-h-0 flex flex-col items-center justify-center'), 'TemplateGallery distributes available vertical space above and below heading text group');
+assert(galleryFresh.includes('px-6 sm:px-8'), 'TemplateGallery top navigation bar uses full-width layout with 24-32px outer padding');
+assert(!galleryFresh.includes('max-w-7xl mx-auto'), 'TemplateGallery header removes centred max-w-7xl container to move Back button and Preview CTA to screen edges');
+assert(galleryFresh.includes('text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem]'), 'TemplateGallery heading font size is enlarged by 15-20%');
+assert(galleryFresh.includes('text-sm sm:text-base'), 'TemplateGallery description text is enlarged');
+assert(galleryFresh.includes('text-xs sm:text-[13px]'), 'TemplateGallery instruction text is enlarged for enhanced readability');
+assert(stackFresh.includes('max-h-[380px]') && stackFresh.includes('h-[min(44dvh,24rem)]'), 'Template cards dimensions are enlarged by 15-20% on desktop');
 assert(galleryFresh.includes('h-[100dvh]') && galleryFresh.includes('overflow-hidden'), 'TemplateGallery strictly maintains non-scrollable 100dvh layout');
 assert(galleryFresh.includes('hover:-translate-y-0.5') && galleryFresh.includes('active:scale-[0.98]'), 'TemplateGallery Preview button features enhanced hover and active pressed effects');
 

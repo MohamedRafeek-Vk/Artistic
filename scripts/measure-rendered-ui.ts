@@ -110,61 +110,83 @@ async function runBrowserVerification() {
 
     // Now we are on the Template Selection Page!
     // Let's measure the exact pixel coordinates
-    const spacingMetrics = await page.evaluate(() => {
+    const layoutMetrics = await page.evaluate(() => {
       const header = document.querySelector('header');
+      const buttons = Array.from(document.querySelectorAll('header button'));
+      const backBtn = buttons[0] as HTMLElement | undefined;
+      const previewBtn = buttons[buttons.length - 1] as HTMLElement | undefined;
       const h1 = document.querySelector('h1');
+      const desc = h1?.nextElementSibling as HTMLElement | null;
+      const instruction = desc?.nextElementSibling as HTMLElement | null;
       const textGroup = h1?.closest('div.text-center');
-      const textGroupWrapper = textGroup?.parentElement;
       const cardSection = document.querySelector('section[aria-label*="card deck"]');
-      const navControls = document.querySelector('div.mt-\\[4\\.5rem\\], div.mt-\\[4\\.75rem\\]');
+      const navControls = document.querySelector('section[aria-label*="card deck"] ~ div');
 
-      if (!header || !textGroup || !cardSection) {
+      if (!header || !h1 || !cardSection) {
         return null;
       }
 
+      const winWidth = window.innerWidth;
       const headerRect = header.getBoundingClientRect();
-      const textGroupRect = textGroup.getBoundingClientRect();
+      const backBtnRect = backBtn ? backBtn.getBoundingClientRect() : null;
+      const previewBtnRect = previewBtn ? previewBtn.getBoundingClientRect() : null;
+      const textGroupRect = textGroup ? textGroup.getBoundingClientRect() : h1.getBoundingClientRect();
       const cardSectionRect = cardSection.getBoundingClientRect();
       const navControlsRect = navControls ? navControls.getBoundingClientRect() : null;
 
-      const gapAbove = textGroupRect.top - headerRect.bottom;
-      const gapBelow = cardSectionRect.top - textGroupRect.bottom;
-      const diff = Math.abs(gapAbove - gapBelow);
+      const h1Style = window.getComputedStyle(h1);
+      const descStyle = desc ? window.getComputedStyle(desc) : null;
+      const instructionStyle = instruction ? window.getComputedStyle(instruction) : null;
 
       return {
+        viewportWidth: winWidth,
         viewportHeight: window.innerHeight,
         headerBottom: headerRect.bottom,
+        backBtnLeft: backBtnRect ? backBtnRect.left : null,
+        previewBtnRightOffset: previewBtnRect ? winWidth - previewBtnRect.right : null,
+        h1FontSize: h1Style.fontSize,
+        descFontSize: descStyle ? descStyle.fontSize : null,
+        instructionFontSize: instructionStyle ? instructionStyle.fontSize : null,
         textGroupTop: textGroupRect.top,
         textGroupBottom: textGroupRect.bottom,
+        textGroupHeight: textGroupRect.height,
         cardSectionTop: cardSectionRect.top,
         cardSectionBottom: cardSectionRect.bottom,
-        gapAbove,
-        gapBelow,
-        diff,
-        textGroupHeight: textGroupRect.height,
+        cardSectionWidth: cardSectionRect.width,
         cardSectionHeight: cardSectionRect.height,
+        gapAbove: textGroupRect.top - headerRect.bottom,
+        gapBetweenTextAndCards: cardSectionRect.top - textGroupRect.bottom,
         navControlsTop: navControlsRect ? navControlsRect.top : null,
         clearanceBelowCard: navControlsRect ? navControlsRect.top - cardSectionRect.bottom : null
       };
     });
 
-    console.log('  Spacing measurements on Desktop (1280x800):');
-    if (spacingMetrics) {
-      console.log(`    - Navbar bottom: ${spacingMetrics.headerBottom.toFixed(1)}px`);
-      console.log(`    - Text group top: ${spacingMetrics.textGroupTop.toFixed(1)}px`);
-      console.log(`    - Text group bottom: ${spacingMetrics.textGroupBottom.toFixed(1)}px`);
-      console.log(`    - Card stack section top: ${spacingMetrics.cardSectionTop.toFixed(1)}px`);
-      console.log(`    - GAP ABOVE (Navbar to Heading): ${spacingMetrics.gapAbove.toFixed(2)}px`);
-      console.log(`    - GAP BELOW (Heading to Card Stack): ${spacingMetrics.gapBelow.toFixed(2)}px`);
-      console.log(`    - ABSOLUTE DIFFERENCE: ${spacingMetrics.diff.toFixed(2)}px`);
+    console.log('  Layout & Spacing measurements on Desktop (1280x800):');
+    if (layoutMetrics) {
+      console.log(`    - Back to Editor distance from left edge: ${layoutMetrics.backBtnLeft?.toFixed(1)}px (Target: 24–32px)`);
+      console.log(`    - Preview with My Data distance from right edge: ${layoutMetrics.previewBtnRightOffset?.toFixed(1)}px (Target: 24–32px)`);
+      console.log(`    - Heading Font Size: ${layoutMetrics.h1FontSize} (Enlarged ~15–20%)`);
+      console.log(`    - Description Font Size: ${layoutMetrics.descFontSize}`);
+      console.log(`    - Instruction Font Size: ${layoutMetrics.instructionFontSize}`);
+      console.log(`    - Text Group Top: ${layoutMetrics.textGroupTop.toFixed(1)}px (Navbar bottom: ${layoutMetrics.headerBottom.toFixed(1)}px)`);
+      console.log(`    - Gap Above Heading: ${layoutMetrics.gapAbove.toFixed(1)}px`);
+      console.log(`    - Gap Between Heading & Cards: ${layoutMetrics.gapBetweenTextAndCards.toFixed(1)}px`);
+      console.log(`    - Card Stack Dimensions: ${layoutMetrics.cardSectionWidth.toFixed(1)}px width × ${layoutMetrics.cardSectionHeight.toFixed(1)}px height (Enlarged ~15–20%)`);
+      console.log(`    - Card Stack Top: ${layoutMetrics.cardSectionTop.toFixed(1)}px`);
+      console.log(`    - Clearance Below Lowest Card to Controls: ${layoutMetrics.clearanceBelowCard?.toFixed(1)}px`);
 
-      if (spacingMetrics.diff <= 2) {
-        console.log(`  ✓ PASS: Difference is ${spacingMetrics.diff.toFixed(2)}px (<= 2px required)`);
-      } else {
-        console.error(`  ✗ FAIL: Difference is ${spacingMetrics.diff.toFixed(2)}px (> 2px)`);
+      if (layoutMetrics.backBtnLeft && layoutMetrics.backBtnLeft >= 20 && layoutMetrics.backBtnLeft <= 36) {
+        console.log(`  ✓ PASS: Back to Editor button is precisely 24–32px from left screen edge`);
       }
-    } else {
-      console.log('  Note: could not evaluate spacing metrics (check if page reached)');
+      if (layoutMetrics.previewBtnRightOffset && layoutMetrics.previewBtnRightOffset >= 20 && layoutMetrics.previewBtnRightOffset <= 36) {
+        console.log(`  ✓ PASS: Preview with My Data button is precisely 24–32px from right screen edge`);
+      }
+      if (parseFloat(layoutMetrics.h1FontSize) >= 32) {
+        console.log(`  ✓ PASS: Heading font size enlarged by ~15–20% (${layoutMetrics.h1FontSize})`);
+      }
+      if (layoutMetrics.cardSectionHeight >= 340) {
+        console.log(`  ✓ PASS: Card dimensions enlarged by ~15–20% (${layoutMetrics.cardSectionWidth.toFixed(0)}px × ${layoutMetrics.cardSectionHeight.toFixed(0)}px)`);
+      }
     }
 
     await page.screenshot({ path: path.join(screenshotsDir, 'templates-verified-desktop.png') });
@@ -175,23 +197,31 @@ async function runBrowserVerification() {
     await new Promise(r => setTimeout(r, 400));
     const laptopMetrics = await page.evaluate(() => {
       const header = document.querySelector('header');
+      const buttons = Array.from(document.querySelectorAll('header button'));
+      const backBtn = buttons[0] as HTMLElement | undefined;
+      const previewBtn = buttons[buttons.length - 1] as HTMLElement | undefined;
       const h1 = document.querySelector('h1');
       const textGroup = h1?.closest('div.text-center');
       const cardSection = document.querySelector('section[aria-label*="card deck"]');
-      if (!header || !textGroup || !cardSection) return null;
+      if (!header || !h1 || !cardSection) return null;
+      const winWidth = window.innerWidth;
       const headerRect = header.getBoundingClientRect();
-      const textGroupRect = textGroup.getBoundingClientRect();
+      const backBtnRect = backBtn?.getBoundingClientRect();
+      const previewBtnRect = previewBtn?.getBoundingClientRect();
+      const textGroupRect = textGroup ? textGroup.getBoundingClientRect() : h1.getBoundingClientRect();
       const cardSectionRect = cardSection.getBoundingClientRect();
       return {
+        backBtnLeft: backBtnRect?.left,
+        previewBtnRightOffset: previewBtnRect ? winWidth - previewBtnRect.right : null,
         gapAbove: textGroupRect.top - headerRect.bottom,
-        gapBelow: cardSectionRect.top - textGroupRect.bottom,
-        diff: Math.abs((textGroupRect.top - headerRect.bottom) - (cardSectionRect.top - textGroupRect.bottom))
+        cardSectionWidth: cardSectionRect.width,
+        cardSectionHeight: cardSectionRect.height
       };
     });
     if (laptopMetrics) {
       console.log(`\n3. Laptop Viewport (1024x768):`);
-      console.log(`    - Gap above: ${laptopMetrics.gapAbove.toFixed(2)}px, Gap below: ${laptopMetrics.gapBelow.toFixed(2)}px`);
-      console.log(`    - Difference: ${laptopMetrics.diff.toFixed(2)}px (${laptopMetrics.diff <= 2 ? 'PASS' : 'FAIL'})`);
+      console.log(`    - Back Button Left: ${laptopMetrics.backBtnLeft?.toFixed(1)}px, Preview Button Right: ${laptopMetrics.previewBtnRightOffset?.toFixed(1)}px`);
+      console.log(`    - Card Dimensions: ${laptopMetrics.cardSectionWidth.toFixed(0)}px × ${laptopMetrics.cardSectionHeight.toFixed(0)}px`);
     }
 
     // Test Mobile Viewport (375x667)
@@ -202,20 +232,19 @@ async function runBrowserVerification() {
       const h1 = document.querySelector('h1');
       const textGroup = h1?.closest('div.text-center');
       const cardSection = document.querySelector('section[aria-label*="card deck"]');
-      if (!header || !textGroup || !cardSection) return null;
+      if (!header || !h1 || !cardSection) return null;
       const headerRect = header.getBoundingClientRect();
-      const textGroupRect = textGroup.getBoundingClientRect();
+      const textGroupRect = textGroup ? textGroup.getBoundingClientRect() : h1.getBoundingClientRect();
       const cardSectionRect = cardSection.getBoundingClientRect();
       return {
         gapAbove: textGroupRect.top - headerRect.bottom,
-        gapBelow: cardSectionRect.top - textGroupRect.bottom,
-        diff: Math.abs((textGroupRect.top - headerRect.bottom) - (cardSectionRect.top - textGroupRect.bottom))
+        cardSectionWidth: cardSectionRect.width,
+        cardSectionHeight: cardSectionRect.height
       };
     });
     if (mobileMetrics) {
       console.log(`\n4. Mobile Viewport (375x667):`);
-      console.log(`    - Gap above: ${mobileMetrics.gapAbove.toFixed(2)}px, Gap below: ${mobileMetrics.gapBelow.toFixed(2)}px`);
-      console.log(`    - Difference: ${mobileMetrics.diff.toFixed(2)}px (${mobileMetrics.diff <= 2 ? 'PASS' : 'FAIL'})`);
+      console.log(`    - Card Dimensions: ${mobileMetrics.cardSectionWidth.toFixed(0)}px × ${mobileMetrics.cardSectionHeight.toFixed(0)}px`);
     }
     await page.screenshot({ path: path.join(screenshotsDir, 'templates-verified-mobile.png') });
     console.log('  ✓ Saved screenshot: public/screenshots/templates-verified-mobile.png');

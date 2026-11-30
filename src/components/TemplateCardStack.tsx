@@ -624,10 +624,10 @@ export default function TemplateCardStack({
           className
         )}
       >
-        {/* Card Deck Section — dynamically sized to leave clear vertical space for controls */}
+        {/* Card Deck Section — dynamically sized (15-20% larger dimensions) */}
         <section
           aria-label="Portfolio template card deck. Drag a card away or use the arrow keys to cycle."
-          className="relative aspect-[3/4] h-[min(38dvh,19.5rem)] max-h-[320px] w-auto max-w-[min(calc(100vw-2.5rem),16.5rem)] select-none shrink-0 overflow-visible"
+          className="relative aspect-[3/4] h-[min(44dvh,24rem)] max-h-[380px] w-auto max-w-[min(calc(100vw-2.5rem),19.5rem)] select-none shrink-0 overflow-visible"
           inert={Boolean(open || livePreviewCard)}
         >
           {templates.map((card, index) => {
@@ -737,9 +737,9 @@ export default function TemplateCardStack({
           })}
         </section>
 
-        {/* Navigation Controls: Prev, Next, Counter — 24-32px clear gap below lowest resting card */}
+        {/* Navigation Controls: Prev, Next, Counter — maintains clear gap below lowest resting card */}
         <div
-          className="mt-[4.5rem] sm:mt-[4.75rem] flex w-full max-w-xs items-center justify-between gap-3 px-2 shrink-0 select-none z-30"
+          className="mt-[4.25rem] sm:mt-[4.5rem] flex w-full max-w-xs items-center justify-between gap-3 px-2 shrink-0 select-none z-30"
           inert={Boolean(open || livePreviewCard)}
         >
           <button
