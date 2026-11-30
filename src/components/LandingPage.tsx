@@ -203,7 +203,7 @@ export const LandingPage: React.FC<Props> = ({
           {/* Hero Interface Showcase (Watermelon UI Tech Frame)                 */}
           {/* ------------------------------------------------------------------ */}
           <div className="pt-10 max-w-5xl mx-auto">
-            <div className="relative border border-white/15 bg-black/60 rounded-xl overflow-hidden shadow-2xl backdrop-blur-md">
+            <div className="relative border border-white/15 bg-black/60 rounded-xl shadow-2xl backdrop-blur-md">
               <CornerAccents />
 
               {/* Technical Browser Header Bar */}
@@ -302,7 +302,7 @@ export const LandingPage: React.FC<Props> = ({
           {/* Bento Grid (Watermelon UI Inspired Technical Cards) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Bento Card 1: Resume Parser (Spans 2 columns on md) */}
-            <div className="md:col-span-2 relative p-6 sm:p-8 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md group hover:bg-white/[0.02] transition-colors duration-300 overflow-hidden flex flex-col justify-between">
+            <div className="md:col-span-2 relative p-6 sm:p-8 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md group hover:bg-white/[0.02] transition-colors duration-300 flex flex-col justify-between">
               <CornerAccents />
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -337,7 +337,7 @@ export const LandingPage: React.FC<Props> = ({
             </div>
 
             {/* Bento Card 2: 100% Client-Side Privacy */}
-            <div className="relative p-6 sm:p-8 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md group hover:bg-white/[0.02] transition-colors duration-300 overflow-hidden flex flex-col justify-between">
+            <div className="relative p-6 sm:p-8 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md group hover:bg-white/[0.02] transition-colors duration-300 flex flex-col justify-between">
               <CornerAccents />
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -365,7 +365,7 @@ export const LandingPage: React.FC<Props> = ({
             </div>
 
             {/* Bento Card 3: 5 Curated Archetypes */}
-            <div className="relative p-6 sm:p-8 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md group hover:bg-white/[0.02] transition-colors duration-300 overflow-hidden flex flex-col justify-between">
+            <div className="relative p-6 sm:p-8 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md group hover:bg-white/[0.02] transition-colors duration-300 flex flex-col justify-between">
               <CornerAccents />
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -399,7 +399,7 @@ export const LandingPage: React.FC<Props> = ({
             </div>
 
             {/* Bento Card 4: Instant Custom Vanity URLs (Spans 2 columns on md) */}
-            <div className="md:col-span-2 relative p-6 sm:p-8 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md group hover:bg-white/[0.02] transition-colors duration-300 overflow-hidden flex flex-col justify-between">
+            <div className="md:col-span-2 relative p-6 sm:p-8 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md group hover:bg-white/[0.02] transition-colors duration-300 flex flex-col justify-between">
               <CornerAccents />
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -465,7 +465,7 @@ export const LandingPage: React.FC<Props> = ({
               return (
                 <div
                   key={tmpl.id}
-                  className="relative p-5 rounded-xl border border-white/10 hover:border-white/20 bg-black/40 backdrop-blur-md transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-lg"
+                  className="relative p-5 rounded-xl border border-white/10 hover:border-white/20 bg-black/40 backdrop-blur-md transition-all duration-300 flex flex-col justify-between shadow-lg"
                 >
                   <CornerAccents />
 
@@ -599,7 +599,7 @@ export const LandingPage: React.FC<Props> = ({
       {/* Bottom Call to Action                                                */}
       {/* -------------------------------------------------------------------- */}
       <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-white/[0.01]">
-        <div className="max-w-4xl mx-auto p-8 sm:p-14 rounded-xl border border-white/15 bg-black/60 backdrop-blur-md text-center space-y-6 relative overflow-hidden">
+        <div className="max-w-4xl mx-auto p-8 sm:p-14 rounded-xl border border-white/15 bg-black/60 backdrop-blur-md text-center space-y-6 relative">
           <CornerAccents />
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
             Ready to build your signature portfolio?
@@ -744,7 +744,7 @@ export const LandingPage: React.FC<Props> = ({
       {/* -------------------------------------------------------------------- */}
       {showMySitesModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in font-sans">
-          <div className="relative bg-[#141414] border border-white/15 rounded-xl max-w-lg w-full p-6 sm:p-7 space-y-6 shadow-2xl overflow-hidden">
+          <div className="relative bg-[#141414] border border-white/15 rounded-xl max-w-lg w-full p-6 sm:p-7 space-y-6 shadow-2xl">
             <CornerAccents />
 
             {/* Header */}

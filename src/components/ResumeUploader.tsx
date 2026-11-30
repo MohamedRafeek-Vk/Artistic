@@ -192,7 +192,7 @@ export const ResumeUploader: React.FC<Props> = ({ onParsed, onCancel }) => {
           <button
             onClick={() => handleLoadSample('softwareEngineer')}
             disabled={isProcessing}
-            className="relative p-3.5 rounded-lg bg-[#0A0A0A] border border-[#292929] hover:border-[#525252] hover:bg-[#1A1A1A] text-left transition group overflow-hidden"
+            className="relative p-3.5 rounded-lg bg-[#0A0A0A] border border-[#292929] hover:border-[#525252] hover:bg-[#1A1A1A] text-left transition group"
           >
             <CornerAccents />
             <div className="flex items-center justify-between">
@@ -211,7 +211,7 @@ export const ResumeUploader: React.FC<Props> = ({ onParsed, onCancel }) => {
           <button
             onClick={() => handleLoadSample('productDesigner')}
             disabled={isProcessing}
-            className="relative p-3.5 rounded-lg bg-[#0A0A0A] border border-[#292929] hover:border-[#525252] hover:bg-[#1A1A1A] text-left transition group overflow-hidden"
+            className="relative p-3.5 rounded-lg bg-[#0A0A0A] border border-[#292929] hover:border-[#525252] hover:bg-[#1A1A1A] text-left transition group"
           >
             <CornerAccents />
             <div className="flex items-center justify-between">

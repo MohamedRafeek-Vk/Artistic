@@ -139,7 +139,7 @@ export function FileUpload({
     >
       <Card
         className={cn(
-          "group relative h-auto w-full cursor-pointer overflow-hidden rounded-xl border border-[#292929] bg-[#141414] p-3 sm:p-4 shadow-xl transition-all duration-200 ease-in-out hover:border-[#525252]"
+          "group relative h-auto w-full cursor-pointer rounded-xl border border-[#292929] bg-[#141414] p-3 sm:p-4 shadow-xl transition-all duration-200 ease-in-out hover:border-[#525252]"
         )}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}

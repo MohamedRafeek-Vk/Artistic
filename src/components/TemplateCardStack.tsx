@@ -865,7 +865,7 @@ function DeckDetailsModal({
       <motion.div
         aria-label={`${card.title} template preview details`}
         aria-modal="true"
-        className="relative flex max-h-[92vh] sm:max-h-[88vh] w-full max-w-lg sm:max-w-xl flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-[#292929] bg-[#141414] text-[#FAFAFA] p-3 sm:p-4 shadow-2xl shadow-black/90"
+        className="relative flex max-h-[92vh] sm:max-h-[88vh] w-full max-w-lg sm:max-w-xl flex-col rounded-xl sm:rounded-2xl border border-[#292929] bg-[#141414] text-[#FAFAFA] p-3 sm:p-4 shadow-2xl shadow-black/90"
         layoutDependency={openId}
         layoutId={`deck-${card.id}`}
         role="dialog"

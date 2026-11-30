@@ -208,11 +208,11 @@ assert(fs.existsSync(cornerPath), 'src/components/ui/corner-accents.tsx exists')
 
 const cornerContent = fs.readFileSync(cornerPath, 'utf-8');
 assert(cornerContent.includes('CornerAccents'), 'Exports CornerAccents component');
-assert(cornerContent.includes('inset-0'), 'CornerAccents uses isolated absolute inset-0 wrapper to guarantee zero parent CSS interference');
+assert(cornerContent.includes('-inset-[1px]'), 'CornerAccents uses isolated absolute -inset-[1px] wrapper to account for 1px container border');
 assert(cornerContent.includes('top-0 left-0') && cornerContent.includes('top-0 right-0'), 'Corner marks positioned at top-0 left-0 and top-0 right-0');
 assert(cornerContent.includes('bottom-0 left-0') && cornerContent.includes('bottom-0 right-0'), 'Corner marks positioned at bottom-0 left-0 and bottom-0 right-0');
-assert(cornerContent.includes('w-2.5 h-2.5'), 'Corner marks have consistent 2.5 (10px) dimensions');
-assert(cornerContent.includes('border-white/40'), 'Corner marks have consistent border-white/40 subtle tone');
+assert(cornerContent.includes('w-3 h-3'), 'Corner marks have consistent 12px dimensions (w-3 h-3)');
+assert(cornerContent.includes('border-neutral-400'), 'Corner marks have consistent neutral grey tone');
 
 const uploaderFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'ResumeUploader.tsx'), 'utf-8');
 assert(uploaderFresh.includes('<CornerAccents />'), 'Instant Demo Profiles section in ResumeUploader uses CornerAccents');
@@ -246,7 +246,7 @@ console.log('\n9. Checking Final UI Refinements (TMPL 02, Hover Effects, Spacing
 
 // A. TMPL 02 Card Color Consistency
 assert(!landingFresh.includes("selectedShowcaseTemplate === tmpl.id ? 'border-white/40"), 'TMPL 02 does not have an inconsistent selected outer card tint/border');
-assert(landingFresh.includes('bg-black/40 backdrop-blur-md transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-lg'), 'All template showcase cards on landing page have uniform neutral black/charcoal backgrounds');
+assert(landingFresh.includes('bg-black/40 backdrop-blur-md transition-all duration-300 flex flex-col justify-between shadow-lg'), 'All template showcase cards on landing page have uniform neutral black/charcoal backgrounds without overflow-hidden clipping');
 
 // B. Improved White Button Hover Effects
 const buttonContent = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'ui', 'button.tsx'), 'utf-8');
@@ -261,7 +261,7 @@ assert(uploaderFresh.indexOf('BACK TO OVERVIEW') < uploaderFresh.indexOf('Upload
 
 // D. Template Selection Vertical Spacing
 const galleryFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'TemplateGallery.tsx'), 'utf-8');
-assert(galleryFresh.includes('py-3 sm:py-5 md:py-6'), 'TemplateGallery distributes available vertical space above and below heading text group');
+assert(galleryFresh.includes('flex-1 min-h-0 flex flex-col items-center justify-center'), 'TemplateGallery distributes available vertical space above and below heading text group');
 assert(galleryFresh.includes('h-[100dvh]') && galleryFresh.includes('overflow-hidden'), 'TemplateGallery strictly maintains non-scrollable 100dvh layout');
 assert(galleryFresh.includes('hover:-translate-y-0.5') && galleryFresh.includes('active:scale-[0.98]'), 'TemplateGallery Preview button features enhanced hover and active pressed effects');
 

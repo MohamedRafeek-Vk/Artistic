@@ -342,7 +342,7 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* TAB 1: Profile & Bio */}
         {activeTab === 'profile' && (
-          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 overflow-hidden shadow-xl">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 shadow-xl">
             <CornerAccents />
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
               <User className="w-4 h-4 text-neutral-300" />
@@ -476,7 +476,7 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
         {/* TAB 2: Skills */}
         {activeTab === 'skills' && (
-          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 overflow-hidden shadow-xl">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 shadow-xl">
             <CornerAccents />
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
@@ -529,7 +529,7 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
         {/* TAB 3: Experience */}
         {activeTab === 'experience' && (
-          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 overflow-hidden shadow-xl">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 shadow-xl">
             <CornerAccents />
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
@@ -626,7 +626,7 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
         {/* TAB 4: Projects */}
         {activeTab === 'projects' && (
-          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 overflow-hidden shadow-xl">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 shadow-xl">
             <CornerAccents />
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
@@ -713,7 +713,7 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
         {/* TAB 5: Education & Certifications */}
         {activeTab === 'education' && (
-          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-8 overflow-hidden shadow-xl">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-8 shadow-xl">
             <CornerAccents />
             {/* Education */}
             <div className="space-y-4">
@@ -873,7 +873,7 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
         {/* TAB 6: Social Links */}
         {activeTab === 'links' && (
-          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 overflow-hidden shadow-xl">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 shadow-xl">
             <CornerAccents />
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
               <Share2 className="w-4 h-4 text-neutral-300" />

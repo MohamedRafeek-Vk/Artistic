@@ -64,8 +64,8 @@ export const TemplateGallery: React.FC<Props> = ({
 
       {/* Main Single-Screen Content Area — overflow-visible so card animations are never clipped */}
       <main className="relative z-20 flex-1 min-h-0 w-full max-w-6xl mx-auto px-4 pb-2 sm:pb-3 flex flex-col items-center justify-between overflow-visible">
-        {/* Upper Heading & Description Zone: distributes available vertical space equally above and below the single text group */}
-        <div className="w-full shrink-0 flex items-center justify-center py-3 sm:py-5 md:py-6 overflow-visible">
+        {/* Upper Available Space: Vertically centres the entire heading and description group within the available space between navbar and card stack */}
+        <div className="w-full flex-1 min-h-0 flex flex-col items-center justify-center overflow-visible m-0 p-0">
           <div className="text-center space-y-1 sm:space-y-1.5 max-w-xl mx-auto pointer-events-none">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-tight">
               Find your signature style.
@@ -81,8 +81,8 @@ export const TemplateGallery: React.FC<Props> = ({
           </div>
         </div>
 
-        {/* Center: Interactive Throw Deck Card Stack with full overflow visibility */}
-        <div className="flex-1 min-h-0 w-full flex flex-col items-center justify-center overflow-visible relative">
+        {/* Lower Card Stack Section: resting naturally at the bottom */}
+        <div className="w-full shrink-0 flex flex-col items-center justify-end overflow-visible relative">
           <TemplateCardStack
             templates={TEMPLATE_CARDS_DATA}
             selectedTemplateId={selectedTemplate}

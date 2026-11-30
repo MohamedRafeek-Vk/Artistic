@@ -38,7 +38,7 @@ export const NotFoundPage: React.FC<Props> = ({ requestedSlug, onCreateNew }) =>
 
         {/* Existing portfolios if any */}
         {existingSlugs.length > 0 && (
-          <div className="relative p-4 rounded-xl bg-[#141414] border border-[#292929] text-left space-y-2 overflow-hidden shadow-lg">
+          <div className="relative p-4 rounded-xl bg-[#141414] border border-[#292929] text-left space-y-2 shadow-lg">
             <CornerAccents />
             <p className="text-xs font-mono uppercase tracking-wider text-[#A1A1AA] flex items-center gap-1.5">
               <Globe className="w-3.5 h-3.5 text-neutral-400" />

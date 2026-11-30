@@ -88,7 +88,7 @@ export const PublishModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A0A0A]/85 backdrop-blur-md animate-fade-in font-sans">
-      <div className="relative bg-[#141414] border border-[#292929] rounded-xl max-w-md w-full p-6 sm:p-7 space-y-6 shadow-2xl overflow-hidden text-[#FAFAFA]">
+      <div className="relative bg-[#141414] border border-[#292929] rounded-xl max-w-md w-full p-6 sm:p-7 space-y-6 shadow-2xl text-[#FAFAFA]">
         {/* Corner Accents */}
         <CornerAccents />
 
@@ -147,7 +147,7 @@ export const PublishModal: React.FC<Props> = ({
 
             {/* Overwrite note */}
             {alreadyExists && (
-              <div className="relative p-3 rounded-md bg-amber-500/10 border border-amber-500/30 flex items-start gap-2.5 text-amber-200 text-xs overflow-hidden">
+              <div className="relative p-3 rounded-md bg-amber-500/10 border border-amber-500/30 flex items-start gap-2.5 text-amber-200 text-xs">
                 <CornerAccents color="border-amber-400/40" />
                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <div>
@@ -206,7 +206,7 @@ export const PublishModal: React.FC<Props> = ({
             </div>
 
             {/* URL Copy Box */}
-            <div className="relative p-3 rounded-md bg-[#0A0A0A] border border-[#292929] flex items-center justify-between gap-2 overflow-hidden">
+            <div className="relative p-3 rounded-md bg-[#0A0A0A] border border-[#292929] flex items-center justify-between gap-2">
               <CornerAccents />
               <span className="text-xs font-mono text-emerald-300 truncate text-left pl-1">
                 {fullUrl}
