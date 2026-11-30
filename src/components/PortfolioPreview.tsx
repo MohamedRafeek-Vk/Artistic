@@ -102,7 +102,7 @@ export const PortfolioPreview: React.FC<Props> = ({
 
             <button
               onClick={onPublishClick}
-              className="px-4 py-2 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] text-xs font-semibold tracking-wide transition flex items-center gap-2 shadow-sm"
+              className="px-4 py-2 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] text-xs font-semibold tracking-wide flex items-center gap-2 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Publish Portfolio</span>

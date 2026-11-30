@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PortfolioData, WorkExperience, Education, Project, Certification } from '../types/portfolio';
 import { User, Briefcase, GraduationCap, Code, Award, Share2, Plus, Trash2, ArrowRight, ArrowLeft, Check, Sparkles } from 'lucide-react';
 import { FileUpload, FileItem } from './ui/file-upload-2';
+import { CornerAccents } from './ui/corner-accents';
 
 interface Props {
   initialData: Partial<PortfolioData>;
@@ -255,7 +256,7 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
         <button
           onClick={handleSubmit}
-          className="px-6 py-3 rounded-xl bg-white hover:bg-neutral-200 text-black text-xs sm:text-sm font-semibold tracking-wide rounded-md shadow-sm flex items-center justify-center gap-2 shrink-0 transition"
+          className="px-6 py-3 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] flex items-center justify-center gap-2 shrink-0"
         >
           <span>Choose Template & Preview</span>
           <ArrowRight className="w-4 h-4" />
@@ -341,7 +342,8 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* TAB 1: Profile & Bio */}
         {activeTab === 'profile' && (
-          <div className="p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 overflow-hidden shadow-xl">
+            <CornerAccents />
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
               <User className="w-4 h-4 text-neutral-300" />
               <span>Personal & Professional Identity</span>
@@ -474,7 +476,8 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
         {/* TAB 2: Skills */}
         {activeTab === 'skills' && (
-          <div className="p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 overflow-hidden shadow-xl">
+            <CornerAccents />
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-neutral-300" />
@@ -526,7 +529,8 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
         {/* TAB 3: Experience */}
         {activeTab === 'experience' && (
-          <div className="p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 overflow-hidden shadow-xl">
+            <CornerAccents />
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
                 <Briefcase className="w-4 h-4 text-neutral-300" />
@@ -622,7 +626,8 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
         {/* TAB 4: Projects */}
         {activeTab === 'projects' && (
-          <div className="p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 overflow-hidden shadow-xl">
+            <CornerAccents />
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
                 <Code className="w-4 h-4 text-neutral-300" />
@@ -708,7 +713,8 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
         {/* TAB 5: Education & Certifications */}
         {activeTab === 'education' && (
-          <div className="p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-8">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-8 overflow-hidden shadow-xl">
+            <CornerAccents />
             {/* Education */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -867,7 +873,8 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
         {/* TAB 6: Social Links */}
         {activeTab === 'links' && (
-          <div className="p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6">
+          <div className="relative p-5 sm:p-7 rounded-xl bg-[#141414] border border-[#292929] space-y-6 overflow-hidden shadow-xl">
+            <CornerAccents />
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
               <Share2 className="w-4 h-4 text-neutral-300" />
               <span>Social & Online Presence</span>
@@ -933,7 +940,7 @@ export const ExtractedResumeEditor: React.FC<Props> = ({
 
           <button
             type="submit"
-            className="px-6 py-3 rounded-xl bg-white hover:bg-neutral-200 text-black text-xs sm:text-sm font-semibold tracking-wide rounded-md shadow-sm flex items-center gap-2 transition"
+            className="px-6 py-3 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] flex items-center gap-2"
           >
             <span>Proceed to Template Selection</span>
             <ArrowRight className="w-4 h-4" />

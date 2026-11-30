@@ -199,16 +199,16 @@ assert(stackContent.includes('isBehind') && stackContent.includes('border-[#3f3f
 assert(stackContent.includes('mt-[4.5rem] sm:mt-[4.75rem]'), 'TemplateCardStack maintains 24-32px clear gap between lowest resting card and navigation controls');
 
 // ---------------------------------------------------------------------------
-// 8. Decorative Corner Marks Alignment Verification
+// 8. Decorative Corner Marks Alignment & Comprehensive Coverage Verification
 // ---------------------------------------------------------------------------
-console.log('\n8. Checking Decorative Corner Marks Alignment:');
+console.log('\n8. Checking Decorative Corner Marks Alignment & Coverage:');
 
 const cornerPath = path.join(process.cwd(), 'src', 'components', 'ui', 'corner-accents.tsx');
 assert(fs.existsSync(cornerPath), 'src/components/ui/corner-accents.tsx exists');
 
 const cornerContent = fs.readFileSync(cornerPath, 'utf-8');
 assert(cornerContent.includes('CornerAccents'), 'Exports CornerAccents component');
-assert(cornerContent.includes('!mt-0 !mb-0 !m-0'), 'CornerAccents uses !mt-0 !mb-0 !m-0 to eliminate parent space-y-* displacement on top-right mark');
+assert(cornerContent.includes('inset-0'), 'CornerAccents uses isolated absolute inset-0 wrapper to guarantee zero parent CSS interference');
 assert(cornerContent.includes('top-0 left-0') && cornerContent.includes('top-0 right-0'), 'Corner marks positioned at top-0 left-0 and top-0 right-0');
 assert(cornerContent.includes('bottom-0 left-0') && cornerContent.includes('bottom-0 right-0'), 'Corner marks positioned at bottom-0 left-0 and bottom-0 right-0');
 assert(cornerContent.includes('w-2.5 h-2.5'), 'Corner marks have consistent 2.5 (10px) dimensions');
@@ -216,15 +216,54 @@ assert(cornerContent.includes('border-white/40'), 'Corner marks have consistent 
 
 const uploaderFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'ResumeUploader.tsx'), 'utf-8');
 assert(uploaderFresh.includes('<CornerAccents />'), 'Instant Demo Profiles section in ResumeUploader uses CornerAccents');
+assert(uploaderFresh.split('<CornerAccents />').length >= 3, 'Both Instant Demo profile cards inside ResumeUploader use CornerAccents');
 
 const publishFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'PublishModal.tsx'), 'utf-8');
-assert(publishFresh.includes('<CornerAccents />'), 'PublishModal and Existing Portfolio container uses CornerAccents');
+assert(publishFresh.includes('<CornerAccents />'), 'PublishModal uses CornerAccents');
+assert(publishFresh.includes('Notice: Existing Portfolio') && publishFresh.includes('border-amber-400/40'), 'Existing Portfolio notice container in PublishModal uses CornerAccents');
+assert(publishFresh.split('<CornerAccents').length >= 4, 'PublishModal includes CornerAccents on dialog, overwrite note, and success URL box');
 
 const landingFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'LandingPage.tsx'), 'utf-8');
 assert(landingFresh.includes('CornerAccents'), 'LandingPage and My Portfolios modal uses CornerAccents');
+assert(landingFresh.includes('publishedList.map') && landingFresh.includes('<CornerAccents />'), 'My Portfolios list cards use CornerAccents');
 
 const fileUploadFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'ui', 'file-upload-2.tsx'), 'utf-8');
 assert(fileUploadFresh.includes('<CornerAccents />'), 'FileUpload component uses CornerAccents');
+
+const notFoundFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'NotFoundPage.tsx'), 'utf-8');
+assert(notFoundFresh.includes('<CornerAccents />'), 'NotFoundPage Existing Portfolios section uses CornerAccents');
+
+const editorFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'ExtractedResumeEditor.tsx'), 'utf-8');
+assert(editorFresh.includes('<CornerAccents />'), 'ExtractedResumeEditor tab panels use CornerAccents');
+
+const stackFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'TemplateCardStack.tsx'), 'utf-8');
+assert(stackFresh.includes('<CornerAccents />'), 'TemplateCardStack DeckDetailsModal uses CornerAccents');
+
+// ---------------------------------------------------------------------------
+// 9. Visual Consistency & Final UI Refinements Verification
+// ---------------------------------------------------------------------------
+console.log('\n9. Checking Final UI Refinements (TMPL 02, Hover Effects, Spacing, Nav):');
+
+// A. TMPL 02 Card Color Consistency
+assert(!landingFresh.includes("selectedShowcaseTemplate === tmpl.id ? 'border-white/40"), 'TMPL 02 does not have an inconsistent selected outer card tint/border');
+assert(landingFresh.includes('bg-black/40 backdrop-blur-md transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-lg'), 'All template showcase cards on landing page have uniform neutral black/charcoal backgrounds');
+
+// B. Improved White Button Hover Effects
+const buttonContent = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'ui', 'button.tsx'), 'utf-8');
+assert(buttonContent.includes('hover:-translate-y-0.5') && buttonContent.includes('hover:shadow-md'), 'ui/button default variant has noticeable lift and shadow on hover');
+assert(buttonContent.includes('active:scale-[0.98]'), 'ui/button default variant has subtle pressed scale effect');
+assert(landingFresh.includes('hover:-translate-y-0.5') && landingFresh.includes('active:scale-[0.98]'), 'LandingPage white buttons feature responsive lift, shadow, and pressed states');
+assert(uploaderFresh.includes('group-hover:-translate-x-0.5'), 'Back to Overview button features smooth interactive arrow hover effect');
+
+// C. Reposition Back to Overview Button
+assert(uploaderFresh.includes('<div className="flex items-center justify-start">') && uploaderFresh.includes('BACK TO OVERVIEW'), 'Back to Overview is left-aligned with main content margin');
+assert(uploaderFresh.indexOf('BACK TO OVERVIEW') < uploaderFresh.indexOf('Upload Your Resume'), 'Back to Overview is positioned above main page content');
+
+// D. Template Selection Vertical Spacing
+const galleryFresh = fs.readFileSync(path.join(process.cwd(), 'src', 'components', 'TemplateGallery.tsx'), 'utf-8');
+assert(galleryFresh.includes('py-3 sm:py-5 md:py-6'), 'TemplateGallery distributes available vertical space above and below heading text group');
+assert(galleryFresh.includes('h-[100dvh]') && galleryFresh.includes('overflow-hidden'), 'TemplateGallery strictly maintains non-scrollable 100dvh layout');
+assert(galleryFresh.includes('hover:-translate-y-0.5') && galleryFresh.includes('active:scale-[0.98]'), 'TemplateGallery Preview button features enhanced hover and active pressed effects');
 
 // ---------------------------------------------------------------------------
 // Summary

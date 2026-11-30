@@ -147,7 +147,8 @@ export const PublishModal: React.FC<Props> = ({
 
             {/* Overwrite note */}
             {alreadyExists && (
-              <div className="p-3 rounded-md bg-amber-500/10 border border-amber-500/30 flex items-start gap-2.5 text-amber-200 text-xs">
+              <div className="relative p-3 rounded-md bg-amber-500/10 border border-amber-500/30 flex items-start gap-2.5 text-amber-200 text-xs overflow-hidden">
+                <CornerAccents color="border-amber-400/40" />
                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <span className="font-semibold text-amber-300">Notice: Existing Portfolio</span>
@@ -172,7 +173,7 @@ export const PublishModal: React.FC<Props> = ({
                 type="button"
                 disabled={!cleanSlug || isPublishing}
                 onClick={handlePublish}
-                className="flex-1 py-2.5 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 disabled:opacity-50 text-[#0A0A0A] font-semibold text-xs tracking-wide shadow-sm flex items-center justify-center gap-2 transition"
+                className="flex-1 py-2.5 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 disabled:opacity-50 text-[#0A0A0A] font-semibold text-xs tracking-wide transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] flex items-center justify-center gap-2"
               >
                 {isPublishing ? (
                   <>
@@ -205,13 +206,14 @@ export const PublishModal: React.FC<Props> = ({
             </div>
 
             {/* URL Copy Box */}
-            <div className="p-3 rounded-md bg-[#0A0A0A] border border-[#292929] flex items-center justify-between gap-2">
+            <div className="relative p-3 rounded-md bg-[#0A0A0A] border border-[#292929] flex items-center justify-between gap-2 overflow-hidden">
+              <CornerAccents />
               <span className="text-xs font-mono text-emerald-300 truncate text-left pl-1">
                 {fullUrl}
               </span>
               <button
                 onClick={handleCopyUrl}
-                className="p-1.5 rounded border border-[#292929] bg-[#1A1A1A] hover:bg-[#242424] text-[#FAFAFA] transition shrink-0"
+                className="p-1.5 rounded border border-[#292929] bg-[#1A1A1A] hover:bg-[#242424] text-[#FAFAFA] transition shrink-0 relative z-20"
                 title="Copy URL"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -221,7 +223,7 @@ export const PublishModal: React.FC<Props> = ({
             <div className="space-y-2 pt-2">
               <button
                 onClick={() => onSuccess(cleanSlug)}
-                className="w-full py-3 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] font-semibold text-xs tracking-wide flex items-center justify-center gap-2 transition shadow-sm"
+                className="w-full py-3 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] font-semibold text-xs tracking-wide flex items-center justify-center gap-2 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
               >
                 <span>View Live Portfolio</span>
                 <ExternalLink className="w-4 h-4" />

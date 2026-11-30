@@ -53,7 +53,7 @@ export const TemplateGallery: React.FC<Props> = ({
 
             <button
               onClick={onContinueToPreview}
-              className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] text-xs sm:text-sm font-semibold tracking-wide shadow-sm transition flex items-center gap-2"
+              className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] flex items-center gap-2"
             >
               <span>Preview with My Data</span>
               <ArrowRight className="w-4 h-4" />
@@ -63,20 +63,22 @@ export const TemplateGallery: React.FC<Props> = ({
       </header>
 
       {/* Main Single-Screen Content Area — overflow-visible so card animations are never clipped */}
-      <main className="relative z-20 flex-1 min-h-0 w-full max-w-6xl mx-auto px-4 pt-1.5 pb-2 sm:pt-2 sm:pb-3 flex flex-col items-center justify-start overflow-visible">
-        {/* Title, Subtitle & Instruction */}
-        <div className="text-center space-y-1 shrink-0 max-w-xl mx-auto pointer-events-none mb-1 sm:mb-2">
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-tight">
-            Find your signature style.
-          </h1>
+      <main className="relative z-20 flex-1 min-h-0 w-full max-w-6xl mx-auto px-4 pb-2 sm:pb-3 flex flex-col items-center justify-between overflow-visible">
+        {/* Upper Heading & Description Zone: distributes available vertical space equally above and below the single text group */}
+        <div className="w-full shrink-0 flex items-center justify-center py-3 sm:py-5 md:py-6 overflow-visible">
+          <div className="text-center space-y-1 sm:space-y-1.5 max-w-xl mx-auto pointer-events-none">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-tight">
+              Find your signature style.
+            </h1>
 
-          <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-md mx-auto">
-            Choose a design that represents who you are.
-          </p>
+            <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-md mx-auto">
+              Choose a design that represents who you are.
+            </p>
 
-          <p className="text-[11px] text-[#71717A] font-mono">
-            Drag, swipe or use the arrows to explore templates.
-          </p>
+            <p className="text-[11px] text-[#71717A] font-mono">
+              Drag, swipe or use the arrows to explore templates.
+            </p>
+          </div>
         </div>
 
         {/* Center: Interactive Throw Deck Card Stack with full overflow visibility */}

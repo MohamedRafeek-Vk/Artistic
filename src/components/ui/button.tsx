@@ -10,7 +10,7 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "default", size = "default", ...props }, ref) => {
     const variantStyles = {
-      default: "bg-[#FAFAFA] text-[#0A0A0A] shadow hover:bg-neutral-200 font-semibold",
+      default: "bg-[#FAFAFA] text-[#0A0A0A] font-semibold hover:bg-neutral-200 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]",
       destructive: "bg-red-600 text-white shadow-sm hover:bg-red-500",
       outline: "border border-[#292929] bg-transparent hover:bg-[#1A1A1A] text-[#FAFAFA]",
       secondary: "bg-[#1A1A1A] text-[#FAFAFA] hover:bg-[#242424] border border-[#292929]",

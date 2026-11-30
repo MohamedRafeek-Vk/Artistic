@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, AlertCircle, Home, Globe } from 'lucide-react';
 import { getAllPortfolios } from '../utils/storage';
 import { LogoIcon } from './Logo';
+import { CornerAccents } from './ui/corner-accents';
 
 interface Props {
   requestedSlug?: string;
@@ -37,7 +38,8 @@ export const NotFoundPage: React.FC<Props> = ({ requestedSlug, onCreateNew }) =>
 
         {/* Existing portfolios if any */}
         {existingSlugs.length > 0 && (
-          <div className="p-4 rounded-xl bg-[#141414] border border-[#292929] text-left space-y-2">
+          <div className="relative p-4 rounded-xl bg-[#141414] border border-[#292929] text-left space-y-2 overflow-hidden shadow-lg">
+            <CornerAccents />
             <p className="text-xs font-mono uppercase tracking-wider text-[#A1A1AA] flex items-center gap-1.5">
               <Globe className="w-3.5 h-3.5 text-neutral-400" />
               <span>Recently Created Portfolios:</span>
@@ -59,7 +61,7 @@ export const NotFoundPage: React.FC<Props> = ({ requestedSlug, onCreateNew }) =>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
           <button
             onClick={onCreateNew}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] font-semibold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] font-semibold text-xs sm:text-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] flex items-center justify-center gap-2"
           >
             <span>Create Portfolio</span>
             <ArrowRight className="w-4 h-4" />

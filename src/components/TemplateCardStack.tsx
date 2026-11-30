@@ -41,6 +41,7 @@ import { TemplateType, PortfolioData } from "../types/portfolio";
 import { TemplateArtPreview } from "./TemplateArtPreviews";
 import { TemplateRenderer } from "../templates/TemplateRenderer";
 import { SAMPLE_RESUMES } from "../data/sampleResumes";
+import { CornerAccents } from "./ui/corner-accents";
 
 export interface PortfolioTemplateCard {
   id: TemplateType;
@@ -870,6 +871,7 @@ function DeckDetailsModal({
         role="dialog"
         transition={LAYOUT_SPRING}
       >
+        <CornerAccents />
         {/* Larger Template Preview Header */}
         <motion.div
           className="relative aspect-[16/10] sm:aspect-[16/9] w-full shrink-0 overflow-hidden rounded-lg sm:rounded-xl border border-[#292929] bg-[#0A0A0A] shadow-inner"
@@ -980,7 +982,7 @@ function DeckDetailsModal({
             </button>
 
             <button
-              className="w-full sm:flex-1 h-10 sm:h-11 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 font-bold text-xs sm:text-sm text-[#0A0A0A] shadow-sm transition flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#525252]"
+              className="w-full sm:flex-1 h-10 sm:h-11 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 font-bold text-xs sm:text-sm text-[#0A0A0A] flex items-center justify-center gap-2 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
               onClick={onUseTemplate}
               type="button"
             >
@@ -1115,7 +1117,7 @@ function FunctionalLivePreviewModal({
         {/* Action: Use This Template */}
         <div className="flex items-center gap-2">
           <button
-            className="px-4 py-2 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 font-bold text-xs sm:text-sm text-[#0A0A0A] shadow-sm transition flex items-center gap-1.5"
+            className="px-4 py-2 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 font-bold text-xs sm:text-sm text-[#0A0A0A] flex items-center gap-1.5 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
             onClick={onSelectAndContinue}
             type="button"
           >

@@ -150,7 +150,7 @@ export const LandingPage: React.FC<Props> = ({
 
             <button
               onClick={onStartCreating}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white hover:bg-neutral-200 text-black text-xs font-semibold tracking-wide transition duration-150 shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] text-xs font-semibold tracking-wide transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
             >
               <span>Create Your Portfolio</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -184,7 +184,7 @@ export const LandingPage: React.FC<Props> = ({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <button
               onClick={onStartCreating}
-              className="w-full sm:w-auto px-7 py-3.5 rounded-md bg-white hover:bg-neutral-200 text-black text-sm font-semibold tracking-wide transition flex items-center justify-center gap-2 shadow-lg"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] text-sm font-semibold tracking-wide transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] flex items-center justify-center gap-2"
             >
               <span>Create Your Portfolio</span>
               <ArrowRight className="w-4 h-4" />
@@ -462,15 +462,10 @@ export const LandingPage: React.FC<Props> = ({
           {/* Template Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {TEMPLATES_LIST.map((tmpl, idx) => {
-              const isSelected = selectedShowcaseTemplate === tmpl.id;
               return (
                 <div
                   key={tmpl.id}
-                  className={`relative p-5 rounded-xl border transition-all duration-300 flex flex-col justify-between bg-black/40 backdrop-blur-md overflow-hidden ${
-                    isSelected
-                      ? 'border-white/40 shadow-xl bg-white/[0.03]'
-                      : 'border-white/10 hover:border-white/20'
-                  }`}
+                  className="relative p-5 rounded-xl border border-white/10 hover:border-white/20 bg-black/40 backdrop-blur-md transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-lg"
                 >
                   <CornerAccents />
 
@@ -615,7 +610,7 @@ export const LandingPage: React.FC<Props> = ({
           <div className="pt-2">
             <button
               onClick={onStartCreating}
-              className="px-8 py-3.5 rounded-md bg-white hover:bg-neutral-200 text-black text-sm font-semibold tracking-wide transition inline-flex items-center gap-2 shadow-lg"
+              className="px-8 py-3.5 rounded-md bg-[#FAFAFA] hover:bg-neutral-200 text-[#0A0A0A] text-sm font-semibold tracking-wide transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-white/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] inline-flex items-center gap-2"
             >
               <span>Create Your Portfolio</span>
               <ArrowRight className="w-4 h-4" />
@@ -800,8 +795,9 @@ export const LandingPage: React.FC<Props> = ({
                       setShowMySitesModal(false);
                       onViewPublished(item.slug);
                     }}
-                    className="p-3.5 rounded-lg border border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.05] transition flex items-center justify-between cursor-pointer group"
+                    className="relative p-3.5 rounded-lg border border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.05] transition flex items-center justify-between cursor-pointer group overflow-hidden"
                   >
+                    <CornerAccents />
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <h4 className="font-semibold text-white text-xs group-hover:text-white transition">

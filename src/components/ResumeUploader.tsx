@@ -121,15 +121,19 @@ export const ResumeUploader: React.FC<Props> = ({ onParsed, onCancel }) => {
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6 animate-fade-in font-sans">
-      {/* Header */}
-      <div className="text-center space-y-2">
+      {/* Top Left Navigation: Back to Overview */}
+      <div className="flex items-center justify-start">
         <button
           onClick={onCancel}
-          className="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA] hover:text-white transition font-mono mb-1"
+          className="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA] hover:text-white transition font-mono group"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
+          <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-150 group-hover:-translate-x-0.5" />
           <span>BACK TO OVERVIEW</span>
         </button>
+      </div>
+
+      {/* Header */}
+      <div className="text-center space-y-2">
         <h2 className="text-2xl sm:text-3xl font-bold text-[#FAFAFA] tracking-tight">
           Upload Your Resume
         </h2>
@@ -188,8 +192,9 @@ export const ResumeUploader: React.FC<Props> = ({ onParsed, onCancel }) => {
           <button
             onClick={() => handleLoadSample('softwareEngineer')}
             disabled={isProcessing}
-            className="p-3.5 rounded-lg bg-[#0A0A0A] border border-[#292929] hover:border-[#525252] hover:bg-[#1A1A1A] text-left transition group"
+            className="relative p-3.5 rounded-lg bg-[#0A0A0A] border border-[#292929] hover:border-[#525252] hover:bg-[#1A1A1A] text-left transition group overflow-hidden"
           >
+            <CornerAccents />
             <div className="flex items-center justify-between">
               <span className="font-semibold text-white text-xs group-hover:text-white transition">
                 Mohamed Rafeek
@@ -206,8 +211,9 @@ export const ResumeUploader: React.FC<Props> = ({ onParsed, onCancel }) => {
           <button
             onClick={() => handleLoadSample('productDesigner')}
             disabled={isProcessing}
-            className="p-3.5 rounded-lg bg-[#0A0A0A] border border-[#292929] hover:border-[#525252] hover:bg-[#1A1A1A] text-left transition group"
+            className="relative p-3.5 rounded-lg bg-[#0A0A0A] border border-[#292929] hover:border-[#525252] hover:bg-[#1A1A1A] text-left transition group overflow-hidden"
           >
+            <CornerAccents />
             <div className="flex items-center justify-between">
               <span className="font-semibold text-white text-xs group-hover:text-white transition">
                 Elena Rostova
